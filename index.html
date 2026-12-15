@@ -2915,7 +2915,7 @@
     if(t===0){                    /* ● －（● ＋ ●）  おつり */
       pair=R_SHOP[ri(0,R_SHOP.length-1)];
       b=10*ri(2,9); c=10*ri(2,9);
-      var cd=[100,200,500,1000].filter(function(v){return v>b+c;});
+      var cd=[500,1000].filter(function(v){return v>b+c;});   /* 出すのは 500円玉か 1000円札 */
       a=cd[ri(0,cd.length-1)];
       ok=[a+'-('+b+'+'+c+')',a+'-('+c+'+'+b+')'];
       return {t:t,ok:ok,ans:a-(b+c),unit:'円',
@@ -2991,7 +2991,8 @@
     if(t===6){                    /* ● － ● × ●  （　）は いらない */
       nm=R_CAKE[ri(0,R_CAKE.length-1)];
       b=10*ri(3,9); c=ri(2,8);
-      a=100*ri(Math.ceil((b*c+50)/100),10);
+      var cd6=[500,1000].filter(function(v){return v>b*c;});   /* 出すのは 500円玉か 1000円札 */
+      a=cd6[ri(0,cd6.length-1)];
       ok=[];
       mulOK(b,c).forEach(function(m){ok.push(a+'-'+m);});
       return {t:t,ok:ok,ans:a-b*c,unit:'円',
